@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What kind of trader are you?</title>
+<meta name="claude:search" content="A short personality quiz for traders by MaskilAI. You answer ten quick illustrated questions about how you trade and get one of six trader types, each with a strength, a blind spot and a practice tip, plus a result card to share on X. Clean black and white with a mint green accent, simple line drawings and a hand-labelled candlestick chart. Also known as a trader personality test or trading psychology quiz.">
+<meta name="description" content="Ten quick questions. Six trader types. Find your blind spot. A quiz by MaskilAI.">
+<meta property="og:title" content="What kind of trader are you?">
+<meta property="og:url" content="https://maskilai.github.io/maskil-quiz/">
+<meta property="og:description" content="Ten quick questions. Six trader types. Find your blind spot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f3f3f3);--muted:light-dark(#5b5b5b,#a3a3a3);--line:light-dark(#e6e6e6,#262626);--soft:light-dark(#f5f5f4,#171717);--mint:#b8f5d0;--mint2:#a3eec1;--dark:#0b0b0b;--shadow:0 1px 2px rgba(0,0,0,.06),0 14px 34px -14px rgba(0,0,0,.22);--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.015em;margin:0}
+a{color:inherit}
+[hidden]{display:none!important}
+button,.btn{font:600 16px/1 Inter,system-ui,sans-serif;min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .18s var(--ease),background-color .18s,box-shadow .18s,border-color .18s}
+button:hover,.btn:hover{transform:translateY(-1px)}
+button:active,.btn:active{transform:translateY(0)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.primary{background:var(--ink);color:var(--bg);box-shadow:0 6px 18px -8px rgba(0,0,0,.45)}
+.primary:hover{box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;height:64px;padding:0 max(4vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;text-decoration:none}
+.brand .logo{width:34px;height:34px;flex:none;display:block}
+.top small{color:var(--muted);font-size:14px}
+main{max-width:1240px;margin:0 auto}
+
+/* start */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:calc(100svh - 64px)}
+.field{background:var(--mint);color:var(--dark);display:flex;align-items:center;justify-content:center;padding:32px 24px}
+.field svg{width:100%;max-width:540px;height:auto}
+.field .t{font:600 13px Inter,sans-serif;fill:var(--dark)}
+.copy{padding:48px clamp(20px,5vw,72px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px}
+.copy h1{font-size:clamp(38px,5.4vw,58px)}
+.copy p{margin:0;font-size:18px;color:var(--muted);max-width:30em}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.fine{color:var(--muted);font-size:13px;margin:0}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.field{padding:24px 16px}.copy{padding:32px 20px 40px;gap:20px}.copy p{font-size:17px}}
+
+/* quiz */
+.quiz{max-width:680px;margin:0 auto;padding:28px 20px 56px}
+.bar{height:6px;background:var(--soft);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:6px;width:0;transition:width .35s var(--ease)}
+.count{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:14px;color:var(--muted)}
+.count b{color:var(--ink);font-weight:600}
+.pic{position:relative;background:var(--mint);border-radius:20px;aspect-ratio:2/1;max-height:240px;width:100%;margin:18px 0 24px;display:flex;align-items:center;justify-content:center;padding:12px;box-shadow:var(--shadow)}
+.pic svg{width:100%;height:100%}
+.pic text{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700}
+.quiz h2{font-size:clamp(26px,4.2vw,34px);margin-bottom:20px}
+.answers{display:grid;gap:10px}
+.answers button{justify-content:flex-start;text-align:left;border-radius:16px;min-height:64px;padding:12px 16px;font-weight:500;line-height:1.35;border:1.5px solid var(--line);background:var(--bg);gap:14px}
+.answers button:hover{border-color:var(--ink);box-shadow:0 8px 20px -12px rgba(0,0,0,.3)}
+.answers button.on{border-color:var(--dark);background:var(--mint);color:var(--dark)}
+.answers kbd{font:600 13px Inter,sans-serif;flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--ink);transition:background-color .18s,color .18s}
+.answers button.on kbd{background:var(--dark);color:var(--mint)}
+.back{margin-top:16px;border:0;padding:0 4px;min-height:44px;color:var(--muted);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.back:hover{transform:none;color:var(--ink)}
+.in{animation:in .28s var(--ease)}
+@media(max-width:560px){.pic{max-height:170px;border-radius:18px}.quiz{padding-top:20px}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* result */
+.result{max-width:620px;margin:0 auto;padding:28px 20px 64px;display:grid;gap:20px}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rhead span{font-size:14px;color:var(--muted);white-space:nowrap}
+.rhead button{min-height:44px;padding:0 4px;border:0;font-weight:500;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.rhead button:hover{transform:none;color:var(--ink)}
+.card{background:var(--mint);color:var(--dark);border-radius:28px;padding:clamp(24px,5vw,36px);display:grid;gap:14px;box-shadow:var(--shadow)}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 13px Inter,sans-serif;margin-bottom:8px}
+.ctop span:first-child{display:flex;align-items:center;gap:8px;font:700 15px "Space Grotesk",sans-serif}
+.ctop .logo{width:28px;height:28px}
+.card .k{font-size:14px;font-weight:600;opacity:.65}
+.card h2{font-size:clamp(38px,8vw,54px);margin-top:-4px}
+.card .tag{font:600 20px "Space Grotesk",sans-serif;margin:0 0 6px}
+.rows{background:rgba(255,255,255,.55);border-radius:18px;padding:6px 18px}
+.row{padding:12px 0;display:grid;gap:3px}
+.row+.row{border-top:1px solid rgba(11,11,11,.12)}
+.row b{font-size:12px;font-weight:600;opacity:.6}
+.row span{font-size:16px;line-height:1.45}
+.share{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+.share .btn,.share button{width:100%}
+.note{color:var(--muted);font-size:13px;margin:-8px 0 0;text-align:center}
+.panel{border-radius:24px;padding:24px;background:var(--soft)}
+.panel h3{font-size:20px;margin-bottom:16px}
+.mix{display:grid;gap:12px}
+.mix div{display:grid;grid-template-columns:9em minmax(0,1fr) 2.8em;gap:12px;align-items:center;font-size:15px}
+.mix s{display:block;height:8px;background:var(--line);border-radius:6px;text-decoration:none;overflow:hidden}
+.mix s i{display:block;height:100%;background:var(--muted);border-radius:6px}
+.mix .top1{font-weight:600}.mix .top1 s i{background:var(--ink)}
+.mix em{font-style:normal;color:var(--muted);text-align:end;font-variant-numeric:tabular-nums}
+.wait{border-radius:24px;padding:clamp(24px,5vw,32px);background:#151917;color:#edebe4;display:grid;gap:14px;box-shadow:var(--shadow)}
+.wait .mark{width:72px;height:auto;display:block;justify-self:start}
+.wait h3{font-size:clamp(24px,4.4vw,30px);color:#edebe4}
+.wait p{margin:0;color:#b9b8b0;max-width:32em}
+.wait .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:6px}
+.wait .go{background:var(--mint);border-color:var(--mint);color:#0b0b0b;box-shadow:none}
+.wait .go:hover{background:#c9f8db}
+.wait .tl{color:#edebe4;font-weight:500;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+#manual{font-size:14px;background:var(--soft);padding:12px;border-radius:12px;white-space:pre-wrap;margin:0}
+@media(max-width:480px){.share{grid-template-columns:minmax(0,1fr)}.mix div{grid-template-columns:7.5em minmax(0,1fr) 2.6em;font-size:14px}}
+
+footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--muted);font-size:13px;text-align:center}
+footer p{margin:0 auto;max-width:52em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://maskil.ai/" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 2000 2000" aria-hidden="true"><rect width="2000" height="2000" rx="440" fill="#151917"/><g transform="translate(250 578.125) scale(23.4375)"><rect x="0" y="16.5" width="64" height="3" fill="#edebe4"/><rect x="12" y="9" width="5" height="18" fill="#edebe4"/><rect x="18.5" y="4" width="6" height="28" fill="#edebe4"/><rect x="41.25" y="0" width="2.5" height="36" fill="#ff6a2b"/><rect x="39" y="5" width="7" height="26" fill="#ff6a2b"/><rect x="48" y="9" width="5" height="18" fill="#edebe4"/></g></svg>MaskilAI</a>
+  <small>Trader quiz</small>
+</header>
+
+<main>
+  <section id="intro" class="hero">
+    <div class="field" aria-hidden="true">
+      <svg viewBox="0 0 400 300" role="img">
+        <g id="candles"></g>
+        <line x1="196" y1="86" x2="392" y2="86" stroke="#0b0b0b" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round"/>
+        <text class="t" x="392" y="76" text-anchor="end">Bag holder bought here</text>
+        <text class="t" x="136" y="36" text-anchor="end">FOMO buys the top</text>
+        <path d="M140 38 Q160 40 175 52" fill="none" stroke="#0b0b0b" stroke-width="1.5" stroke-linecap="round"/>
+        <text class="t" x="244" y="268" text-anchor="end">Revenge trade</text>
+        <path d="M248 258 Q258 250 261 236" fill="none" stroke="#0b0b0b" stroke-width="1.5" stroke-linecap="round"/>
+        <text class="t" x="392" y="290" text-anchor="end">Sniper waits for this</text>
+        <path d="M326 276 Q318 262 318 246" fill="none" stroke="#0b0b0b" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="copy">
+      <h1>What kind of trader are you?</h1>
+      <p>Every trader has a pattern, and every pattern has a blind spot. Answer ten quick questions to find yours, plus one drill to work on.</p>
+      <button id="start" class="primary">Find my trader type</button>
+      <div class="meta"><span>10 questions</span><span>About 2 minutes</span><span>Answer what you actually do</span></div>
+      <p class="fine">Just for fun and self-reflection. This is not financial or trading advice.</p>
+    </div>
+  </section>
+
+  <section id="quiz" class="quiz" hidden>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="count"><span id="num"></span><span>About 2 minutes</span></div>
+        <div id="qbox">
+      <div class="pic" id="pic" aria-hidden="true"></div>
+      <h2 id="qtext"></h2>
+      <div class="answers" id="answers"></div>
+    </div>
+    <button class="back" id="back">Back</button>
+  </section>
+
+  <section id="result" class="result" hidden>
+    <div class="rhead"><span>Your result</span><button id="again">Retake the quiz</button></div>
+    <div class="card" id="card">
+      <div class="ctop"><span><svg class="logo" viewBox="0 0 2000 2000" aria-hidden="true"><rect width="2000" height="2000" rx="440" fill="#151917"/><g transform="translate(250 578.125) scale(23.4375)"><rect x="0" y="16.5" width="64" height="3" fill="#edebe4"/><rect x="12" y="9" width="5" height="18" fill="#edebe4"/><rect x="18.5" y="4" width="6" height="28" fill="#edebe4"/><rect x="41.25" y="0" width="2.5" height="36" fill="#ff6a2b"/><rect x="39" y="5" width="7" height="26" fill="#ff6a2b"/><rect x="48" y="9" width="5" height="18" fill="#edebe4"/></g></svg>MaskilAI</span><span>You lift, we spot.</span></div>
+      <div class="k">My trader type is</div>
+      <h2 id="rname"></h2>
+      <p class="tag" id="rtag"></p>
+      <div class="rows">
+        <div class="row"><b>My edge</b><span id="redge"></span></div>
+        <div class="row"><b>My blind spot</b><span id="rblind"></span></div>
+        <div class="row"><b>My drill</b><span id="rdrill"></span></div>
+      </div>
+    </div>
+    <div class="share">
+      <a class="btn primary" id="share" target="_blank" rel="noopener">Post my result on X</a>
+      <button id="copy">Copy text</button>
+    </div>
+    <p class="note" id="copynote">Tip: screenshot the card and add it to your post.</p>
+    <p id="manual" hidden></p>
+    <div class="wait">
+      <svg class="mark" viewBox="0 0 64 36" aria-hidden="true"><rect x="0" y="16.5" width="64" height="3" fill="#edebe4"/><rect x="12" y="9" width="5" height="18" fill="#edebe4"/><rect x="18.5" y="4" width="6" height="28" fill="#edebe4"/><rect x="41.25" y="0" width="2.5" height="36" fill="#ff6a2b"/><rect x="39" y="5" width="7" height="26" fill="#ff6a2b"/><rect x="48" y="9" width="5" height="18" fill="#edebe4"/></svg>
+      <h3>Your blind spot has a fix.</h3>
+      <p>MaskilAI turns your trading ideas into tested strategies before real money is on the line, and you approve every trade. Join the waitlist for early access.</p>
+      <div class="acts">
+        <a class="btn go" href="https://maskil.ai/#waitlist" target="_blank" rel="noopener">Join the waitlist</a>
+        <a class="tl" href="https://x.com/intent/follow?screen_name=MaskilAI" target="_blank" rel="noopener">Follow @MaskilAI on X</a>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Your mix</h3>
+      <div class="mix" id="mix"></div>
+    </div>
+  </section>
+</main>
+
+
+<script>
+{
+// Set this to the quiz's public address once it is hosted, e.g. "https://example.com/quiz".
+// When it's empty, shared posts carry no link back to the quiz.
+const QUIZ_URL = "https://maskilai.github.io/maskil-quiz/";
+
+const TYPES = {
+  R:{name:"The Revenge Trader",tag:"Every loss is personal.",
+     edge:"You have energy and you never quit.",
+     blind:"After a loss you size up to win it back fast, and one bad day turns into a bad month.",
+     short:"sizing up to win back a loss",
+     drill:"Set a daily loss limit. Two losing trades and you're done for the day, however sure you feel."},
+  F:{name:"The FOMO Chaser",tag:"If it's green, I'm in.",
+     edge:"You spot momentum early and you're not afraid to act.",
+     blind:"You buy after the move, near the top of the green candle, and become someone else's exit.",
+     short:"buying after the move",
+     drill:"Missed the move? Mark the price you'd want to buy at, set an alert, and walk away."},
+  H:{name:"The Diamond Hands",tag:"It's only a loss if I sell.",
+     edge:"You don't panic when the market shakes.",
+     blind:"You move your stop or drop it, and a small loss quietly becomes a big one.",
+     short:"moving my stop",
+     drill:"Write your exit before you enter. If price hits it, you're out. No renegotiating."},
+  C:{name:"The Signal Follower",tag:"Who's calling the next one?",
+     edge:"You're plugged in and you learn fast from others.",
+     blind:"You trade other people's ideas without their plan, so you never know when to get out.",
+     short:"trading other people's calls",
+     drill:"Before every trade, write one sentence on why you're in it, in your own words."},
+  L:{name:"The System Builder",tag:"Just one more backtest.",
+     edge:"You trust data over feelings, which most traders never learn.",
+     blind:"You tune a strategy until the backtest looks perfect, then it falls apart in the live market.",
+     short:"over-tuning my backtests",
+     drill:"Test every strategy on data it has never seen before you trust it with real money."},
+  S:{name:"The Patient Sniper",tag:"One setup, one shot.",
+     edge:"You wait for your setup and you respect your stop.",
+     blind:"You wait so long for the perfect setup that you skip good ones, then wonder why the account isn't growing.",
+     short:"waiting for the perfect setup",
+     drill:"Write down what a good enough setup looks like, and take it when it shows up."}
+};
+// Tie-break order: the more surprising types win ties.
+const ORDER = ["R","F","H","C","L","S"];
+
+const QS = [
+  {q:"A coin you watch jumps 18% in an hour. You…", a:[
+    ["Take a starter position. Moves like this rarely give a second entry","F"],
+    ["Open X to see who's been calling it","C"],
+    ["Fade it. Cleanest short I've seen all week, and I could use one","R"],
+    ["Pull up the last two years of spikes like this before doing anything","L"]]},
+  {q:"You're down three trades in a row today. You…", a:[
+    ["Wait for an A+ setup and size it properly. One good trade fixes today","R"],
+    ["Close the platform. Three in a row means the market and I aren't in sync","S"],
+    ["Leave them open. Today's losses are tomorrow's entries","H"],
+    ["Pull up the top movers. Today's action is clearly somewhere else","F"]]},
+  {q:"Price is about to hit your stop-loss. You…", a:[
+    ["Nothing. I picked that price when I was calm","S"],
+    ["Give it a little room. Stops at obvious levels get hunted","H"],
+    ["Flip it. If it's breaking down, I want to be on that side","R"],
+    ["Check the chat. If others are still in, it's probably noise","C"]]},
+  {q:"Where do most of your trade ideas come from?", a:[
+    ["The same five setups. Boring is the point","S"],
+    ["A handful of people whose calls I've learned to read","C"],
+    ["Whatever survives my screener and a backtest","L"],
+    ["The market tells me. I go where the volume is","F"]]},
+  {q:"How do you feel when you're not in a trade?", a:[
+    ["Like watching a party through the window","F"],
+    ["I wouldn't know. I'm almost always holding something","H"],
+    ["Productive. That's when the next system gets built","L"],
+    ["Fine, as long as my feeds are open","C"]]},
+  {q:"A trade doubles in your favor. You…", a:[
+    ["Pay myself at the target and trail the rest","S"],
+    ["Leave it alone. Cutting winners early is how accounts stay small","H"],
+    ["Add on the next push. Strength usually brings more strength","F"],
+    ["Post the chart, then decide based on the replies","C"]]},
+  {q:"Your trading journal looks like…", a:[
+    ["Every trade, including the boring ones and how I felt","S"],
+    ["A spreadsheet that would bore anyone else","L"],
+    ["The big wins. The bad days I'd rather not write down","R"],
+    ["A list of what I'm holding and why I bought it","H"]]},
+  {q:"Which line sounds most like you?", a:[
+    ["“The market owes me one today.”","R"],
+    ["“No setup, no trade.”","S"],
+    ["“By the time it's confirmed, it's priced in.”","F"],
+    ["“Show me the sample size.”","L"]]},
+  {q:"The market drops 15% overnight. You…", a:[
+    ["Buy the open. One good bounce and last month is forgotten","R"],
+    ["Check my stops did their job, then wait for a setup","S"],
+    ["Nothing. I've held through drops like this before","H"],
+    ["Read what the sharpest accounts are saying before touching anything","C"]]},
+  {q:"Your favorite part of trading is…", a:[
+    ["Finding an edge in the data that nobody else noticed","L"],
+    ["Being early to the move everyone talks about later","F"],
+    ["The conversations. Half my best ideas started in a group chat","C"],
+    ["The comeback. Nothing beats a green day after a red week","R"]]}
+];
+
+// One simple line drawing per question, in the same order as QS (320 x 160).
+const K = "#0b0b0b", M = "#b8f5d0", W = "#fff";
+const Lb = `stroke="${K}" stroke-linecap="round" stroke-linejoin="round"`, L = Lb + ` stroke-width="3"`;
+const badge = (x,y,t) => { const w = t.length * 13 + 30; return `<rect x="${x}" y="${y}" width="${w}" height="38" rx="19" fill="${K}"/><text x="${x+w/2}" y="${y+26}" text-anchor="middle" font-size="20" fill="${M}">${t}</text>`; };
+const ground = y => `<line x1="24" y1="${y}" x2="296" y2="${y}" stroke="${K}" stroke-width="2" stroke-linecap="round" opacity=".25"/>`;
+const PICS = [
+  // 1 coin jumps 18%
+  `<polyline points="28,128 74,120 112,124 152,98 192,92 232,56 270,28" fill="none" ${Lb} stroke-width="4"/><path d="M254 26 L272 26 L272 44" fill="none" ${Lb} stroke-width="4"/>${badge(28,22,"+18%")}<circle cx="236" cy="118" r="26" fill="${W}" ${L}/><circle cx="236" cy="118" r="16" fill="none" ${Lb} stroke-width="2.5"/><text x="236" y="125" text-anchor="middle" font-size="18" fill="${K}">M</text>`,
+  // 2 three losses in a row
+  [56,130,204].map(x => `<rect x="${x}" y="20" width="60" height="84" rx="12" fill="${W}" ${L}/><line x1="${x+30}" y1="40" x2="${x+30}" y2="82" ${Lb} stroke-width="4"/><path d="M${x+18} 70 L${x+30} 84 L${x+42} 70" fill="none" ${Lb} stroke-width="4"/><text x="${x+30}" y="134" text-anchor="middle" font-size="17" fill="${K}">Loss</text>`).join(""),
+  // 3 price about to hit the stop
+  `<rect x="40" y="16" width="240" height="128" rx="14" fill="${W}" ${L}/><line x1="58" y1="114" x2="262" y2="114" ${Lb} stroke-dasharray="6 7" stroke-width="2.5"/><text x="60" y="106" font-size="15" fill="${K}">Stop</text><polyline points="58,40 92,52 120,44 152,70 180,62 212,92 238,104" fill="none" ${Lb} stroke-width="4"/><circle cx="238" cy="104" r="7" fill="${K}"/>`,
+  // 4 where ideas come from
+  `${ground(140)}<rect x="28" y="50" width="78" height="50" rx="14" fill="${W}" ${L}/><path d="M48 100 L42 118 L64 100" fill="${W}" ${L}/><circle cx="52" cy="75" r="4" fill="${K}"/><circle cx="67" cy="75" r="4" fill="${K}"/><circle cx="82" cy="75" r="4" fill="${K}"/><circle cx="160" cy="62" r="32" fill="${W}" ${L}/><polyline points="142,70 152,60 162,67 176,50" fill="none" ${L}/><rect x="146" y="96" width="28" height="18" rx="5" fill="${K}"/><line x1="160" y1="12" x2="160" y2="20" ${L}/><line x1="120" y1="28" x2="126" y2="34" ${L}/><line x1="200" y1="28" x2="194" y2="34" ${L}/><rect x="222" y="36" width="70" height="88" rx="10" fill="${W}" ${L}/><line x1="236" y1="60" x2="278" y2="60" ${L}/><line x1="236" y1="78" x2="278" y2="78" ${L}/><line x1="236" y1="96" x2="264" y2="96" ${L}/>`,
+  // 5 not in a trade
+  `${ground(146)}<rect x="40" y="86" width="50" height="56" rx="10" fill="${W}" ${L}/><path d="M90 98 q20 0 20 16 q0 16 -20 16" fill="none" ${L}/><path d="M56 72 q-6 -10 0 -20 M72 72 q-6 -10 0 -20" fill="none" ${L}/><rect x="124" y="14" width="80" height="128" rx="16" fill="${W}" ${L}/><text x="164" y="84" text-anchor="middle" font-size="34" fill="${K}">0</text><text x="164" y="106" text-anchor="middle" font-size="11" fill="${K}">open trades</text><circle cx="254" cy="86" r="32" fill="${W}" ${L}/><line x1="254" y1="86" x2="254" y2="64" ${Lb} stroke-width="4"/><line x1="254" y1="86" x2="270" y2="96" ${Lb} stroke-width="4"/>`,
+  // 6 trade doubles
+  `<line x1="24" y1="44" x2="250" y2="44" ${Lb} stroke-dasharray="6 7" stroke-width="2.5"/><polyline points="24,136 70,124 110,128 150,96 190,100 230,62 262,46" fill="none" ${Lb} stroke-width="4"/><line x1="272" y1="62" x2="272" y2="12" ${L}/><path d="M272 12 L298 20 L272 30 Z" fill="${K}" ${L}/>${badge(28,70,"2x")}`,
+  // 7 trading journal
+  `<path d="M160 30 Q110 18 40 26 L40 132 Q110 124 160 136 Z" fill="${W}" ${L}/><path d="M160 30 Q210 18 280 26 L280 132 Q210 124 160 136 Z" fill="${W}" ${L}/>${[52,72,92,112].map(y => `<path d="M58 ${y} Q100 ${y-5} 142 ${y-1}" fill="none" ${Lb} stroke-width="2"/>`).join("")}<polyline points="180,104 200,90 216,98 238,66 258,74" fill="none" ${L}/><line x1="300" y1="40" x2="238" y2="126" stroke="${K}" stroke-width="10" stroke-linecap="round"/><path d="M238 126 L232 140 L244 132 Z" fill="${K}"/>`,
+  // 8 which line sounds like you
+  `<rect x="54" y="18" width="212" height="98" rx="28" fill="${W}" ${L}/><path d="M108 115 L94 144 L140 115" fill="${W}" ${L}/><line x1="110" y1="116" x2="138" y2="116" stroke="${W}" stroke-width="5"/><text x="88" y="92" font-size="60" fill="${K}">“</text><rect x="126" y="50" width="104" height="8" rx="4" fill="${K}" opacity=".85"/><rect x="126" y="66" width="82" height="8" rx="4" fill="${K}" opacity=".85"/><rect x="126" y="82" width="56" height="8" rx="4" fill="${K}" opacity=".85"/>`,
+  // 9 overnight drop
+  `<path d="M66 22 A24 24 0 1 0 86 62 A18 18 0 1 1 66 22 Z" fill="${K}"/>${[[112,24,3],[34,104,2.5],[96,74,2],[20,46,2]].map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${K}"/>`).join("")}<polyline points="112,52 150,60 178,54 214,108 244,100 290,146" fill="none" ${Lb} stroke-width="4"/><path d="M290 126 L292 148 L272 144" fill="none" ${Lb} stroke-width="4"/>${badge(178,16,"−15%")}`,
+  // 10 favorite part: a heart with a rising chart inside
+  `<path d="M160 142 C102 108 70 82 70 56 C70 34 86 20 106 20 C130 20 146 34 160 50 C174 34 190 20 214 20 C234 20 250 34 250 56 C250 82 218 108 160 142 Z" fill="${W}" ${L}/><polyline points="104,86 130,94 150,72 174,80 206,50" fill="none" ${Lb} stroke-width="4"/><path d="M192 48 L208 48 L208 64" fill="none" ${Lb} stroke-width="4"/>${[[46,46,34,40],[40,82,28,82],[274,46,286,40],[280,82,292,82]].map(([a,b,c,d]) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" ${L}/>`).join("")}`
+];
+
+const $ = id => document.getElementById(id);
+let st = {view:"intro", i:0, picks:[]};
+
+function show(v){ for (const s of ["intro","quiz","result"]) $(s).hidden = s !== v; }
+
+function scores(){
+  const c = {}; ORDER.forEach(k => c[k] = 0);
+  st.picks.forEach(k => { if (k in c) c[k]++; });
+  return c;
+}
+function winner(c){ return ORDER.reduce((best,k) => c[k] > c[best] ? k : best, ORDER[0]); }
+
+function shareText(t){
+  return `I took the "What kind of trader are you?" quiz from @MaskilAI.\n\nI'm ${t.name}: "${t.tag}"\nMy blind spot: ${t.short}.\n\nWhat kind of trader are you?`;
+}
+
+function renderQuiz(){
+  const q = QS[st.i];
+  $("prog").style.width = ((st.i + 1) / QS.length * 100) + "%";
+  $("num").innerHTML = `Question <b>${st.i + 1}</b> of ${QS.length}`;
+  $("pic").innerHTML = `<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet">${PICS[st.i]}</svg>`;
+  $("qtext").textContent = q.q;
+  const box = $("answers"); box.textContent = "";
+  q.a.forEach(([text,key],n) => {
+    const b = document.createElement("button");
+    const kb = document.createElement("kbd"); kb.textContent = "ABCD"[n];
+    const sp = document.createElement("span"); sp.textContent = text;
+    b.append(kb, sp);
+    if (st.picks[st.i] === key) b.className = "on";
+    b.addEventListener("click", () => pick(key, b));
+    box.append(b);
+  });
+  const qb = $("qbox"); qb.classList.remove("in"); void qb.offsetWidth; qb.classList.add("in");
+  $("back").textContent = st.i === 0 ? "Back to start" : "Back";
+}
+
+function renderResult(){
+  const c = scores(), w = winner(c), t = TYPES[w];
+  $("rname").textContent = t.name;
+  $("rtag").textContent = t.tag;
+  $("redge").textContent = t.edge;
+  $("rblind").textContent = t.blind;
+  $("rdrill").textContent = t.drill;
+  $("share").href = "https://x.com/intent/tweet?text=" + encodeURIComponent(shareText(t)) + (QUIZ_URL ? "&url=" + encodeURIComponent(QUIZ_URL) : "");
+  $("manual").hidden = true;
+  $("copynote").textContent = "Tip: screenshot the card and add it to your post.";
+  const mix = $("mix"); mix.textContent = "";
+  ORDER.slice().sort((a,b) => c[b] - c[a] || ORDER.indexOf(a) - ORDER.indexOf(b)).forEach(k => {
+    const pct = Math.round(c[k] / QS.length * 100);
+    const row = document.createElement("div");
+    if (k === w) row.className = "top1";
+    const nm = document.createElement("span"); nm.textContent = TYPES[k].name.replace("The ","");
+    const bar = document.createElement("s"); const fill = document.createElement("i"); fill.style.width = pct + "%"; bar.append(fill);
+    const val = document.createElement("em"); val.textContent = pct + "%";
+    row.append(nm, bar, val); mix.append(row);
+  });
+  const cd = $("card"); cd.classList.remove("in"); void cd.offsetWidth; cd.classList.add("in");
+}
+
+function render(){
+  show(st.view);
+  if (st.view === "quiz") renderQuiz();
+  if (st.view === "result") renderResult();
+}
+
+let busy = false;
+function pick(key, btn){
+  if (busy) return;
+  st.picks[st.i] = key;
+  for (const b of $("answers").children) b.className = "";
+  if (btn) btn.className = "on";
+  busy = true;
+  setTimeout(() => {
+    busy = false;
+    if (st.i < QS.length - 1) st.i++; else st.view = "result";
+    render(); window.scrollTo(0,0);
+  }, 220);
+}
+
+$("start").addEventListener("click", () => { st = {view:"quiz", i:0, picks:[]}; render(); window.scrollTo(0,0); });
+$("back").addEventListener("click", () => { if (st.i === 0) st.view = "intro"; else st.i--; render(); });
+$("again").addEventListener("click", () => { st = {view:"quiz", i:0, picks:[]}; render(); window.scrollTo(0,0); });
+$("copy").addEventListener("click", async () => {
+  const text = shareText(TYPES[winner(scores())]) + (QUIZ_URL ? "\n" + QUIZ_URL : "");
+  try { await navigator.clipboard.writeText(text); $("copynote").textContent = "Copied. Paste it into a post on X."; }
+  catch(e){ $("copynote").textContent = "Couldn't copy here. Select the text below instead."; $("manual").textContent = text; $("manual").hidden = false; }
+});
+document.addEventListener("keydown", e => {
+  if (st.view !== "quiz" || e.metaKey || e.ctrlKey || e.altKey) return;
+  const n = "1234".indexOf(e.key) + 1 || "abcd".indexOf(e.key.toLowerCase()) + 1;
+  const btns = $("answers").querySelectorAll("button");
+  if (n >= 1 && n <= btns.length) btns[n-1].click();
+});
+
+// Candlestick picture for the start screen: [open, close, high, low] in chart units.
+const CANDLES = [[230,210,200,238],[210,190,182,215],[190,195,185,200],[195,160,150,198],[160,120,110,165],[120,80,62,125],[80,90,55,95],[90,170,85,178],[170,210,165,225],[210,195,188,230],[195,225,190,235],[225,205,200,240],[205,180,175,210],[180,150,145,185]];
+$("candles").innerHTML = CANDLES.map(([o,c,h,l],n) => {
+  const x = 22 + n * 27, top = Math.min(o,c), ht = Math.max(Math.abs(o-c), 3), up = c < o;
+  return `<line x1="${x}" y1="${h}" x2="${x}" y2="${l}" stroke="#0b0b0b" stroke-width="2" stroke-linecap="round"/>` +
+         `<rect x="${x-7}" y="${top}" width="14" height="${ht}" rx="3" fill="${up ? "#0b0b0b" : "#ffffff"}" stroke="#0b0b0b" stroke-width="2"/>`;
+}).join("");
+
+const hot = window.claude?.hot;
+hot?.snapshot(() => st);
+const boot = d => { if (d && d.view) st = {view:d.view, i:d.i|0, picks:Array.isArray(d.picks) ? d.picks : []}; render(); };
+hot?.ready ? hot.ready(boot) : boot(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
